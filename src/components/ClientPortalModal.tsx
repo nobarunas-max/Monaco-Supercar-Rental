@@ -91,7 +91,7 @@ export function ClientPortalModal({
             </span>
             <div>
               <p className="text-[11px] uppercase tracking-[0.2em] text-[#E5C158] font-semibold">
-                Monaco Exotics
+                DeGa Auto · Monaco
               </p>
               <h2
                 id="client-portal-title"

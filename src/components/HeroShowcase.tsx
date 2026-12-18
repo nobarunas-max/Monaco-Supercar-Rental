@@ -33,17 +33,17 @@ export function HeroShowcase({
     pageIndex * PAGE_SIZE + PAGE_SIZE,
   );
 
-  // Paired secondary supercar (Lamborghini Aventador when Ferrari active, SF90 otherwise)
+  // Paired secondary supercar (Lamborghini Revuelto when Ferrari active, SF90 Spider otherwise)
   const secondaryVehicle =
     FLEET_VEHICLES.find((v) =>
       activeVehicle.brand === 'Ferrari'
-        ? v.id === 'lamborghini-aventador-nero'
-        : v.id === 'ferrari-sf90-stradale',
+        ? v.id === 'lamborghini-revuelto'
+        : v.id === 'ferrari-sf90-spider',
     ) ?? FLEET_VEHICLES[1];
 
-  const isDefaultCasinoShot = activeVehicle.id === 'ferrari-sf90-stradale';
+  const isDefaultCasinoShot = activeVehicle.id === 'ferrari-sf90-spider';
   const heroImage = isDefaultCasinoShot
-    ? '/src/assets/images/monaco_casino_clean_1797589809911.jpg'
+    ? '/assets/aistudio/image_16a870b3_fb900be3.jpg'
     : activeVehicle.image;
 
   return (
@@ -52,20 +52,14 @@ export function HeroShowcase({
       data-testid="hero-showcase"
       className="relative w-full min-h-[360px] sm:min-h-[540px] lg:h-screen lg:min-h-[740px] lg:max-h-[900px] flex flex-col justify-between overflow-hidden bg-[#0B0907] border-b border-[#D4AF37]/25"
     >
-      {/* Full-screen Monte Carlo Casino golden-hour backdrop */}
+      {/* Full-screen Monaco Harbour sunset hypercar backdrop */}
       <div className="absolute inset-0">
         <img
           key={activeVehicle.id}
           src={heroImage}
           alt={`${activeVehicle.name} at ${activeVehicle.locationShot}`}
           referrerPolicy="no-referrer"
-          className={`w-full h-full object-cover ${
-            isDefaultCasinoShot
-              ? 'object-[67%_55%] sm:object-[64%_54%] lg:object-center'
-              : activeVehicle.id === 'lamborghini-svj-roadster'
-                ? 'object-[22%_96%]'
-                : 'object-center'
-          } transition-all duration-500`}
+          className="w-full h-full object-cover object-center transition-all duration-500"
         />
         {/* Subtle left text-legibility scrim keeping Casino facade & both supercars luminous */}
         <div
@@ -96,8 +90,8 @@ export function HeroShowcase({
             </h1>
 
             <p className="mt-1 sm:mt-3.5 text-[8.5px] min-[400px]:text-[9.5px] sm:text-sm lg:text-[15px] text-[#F2ECE1] max-w-md leading-snug sm:leading-relaxed drop-shadow-[0_2px_10px_rgba(0,0,0,0.9)]">
-              Experience the ultimate collection of hypercars on the French
-              Riviera. Direct from Monaco.
+              DeGa Auto — 60+ self-owned hypercars, supercars &amp; luxury SUVs
+              delivered across Monaco, the Côte d&apos;Azur &amp; Europe.
             </p>
 
             {/* Primary Dual CTAs matching reference proportions */}
@@ -138,7 +132,7 @@ export function HeroShowcase({
                   </h2>
                   <p className="text-[7.5px] sm:text-[10.5px] text-[#E6DDD0] mt-0.5 leading-tight sm:whitespace-nowrap">
                     {activeVehicle.horsepower.toLocaleString('en-US')}{' '}
-                    {activeVehicle.powerUnit} | 0–100 km/h in{' '}
+                    {activeVehicle.powerUnit} | 0–60 in{' '}
                     {activeVehicle.zeroToHundredSec} | {activeVehicle.powertrainShort}
                   </p>
                 </button>
@@ -215,8 +209,8 @@ export function HeroShowcase({
                 {secondaryVehicle.name}
               </div>
               <p className="text-[7px] sm:text-[10.5px] text-[#E6DDD0] mt-0.5 leading-tight sm:whitespace-nowrap">
-                {secondaryVehicle.horsepower} {secondaryVehicle.powerUnit} | 0–100
-                km/h in {secondaryVehicle.zeroToHundredSec} |{' '}
+                {secondaryVehicle.horsepower} {secondaryVehicle.powerUnit} | 0–60
+                in {secondaryVehicle.zeroToHundredSec} |{' '}
                 {secondaryVehicle.powertrainShort}
               </p>
             </button>

@@ -195,7 +195,7 @@ export function BookingModal({
                 className="flex-1 inline-flex items-center justify-center gap-2 py-3 px-4 rounded-lg bg-gradient-to-r from-[#A6121A] to-[#7D0B12] hover:brightness-110 text-white text-sm font-semibold transition-all"
               >
                 <MessageCircle className="w-4 h-4" />
-                <span>Send via WhatsApp (+33 6 22 93 63 65)</span>
+                <span>Send via WhatsApp (+33 6 65 98 74 84)</span>
               </a>
               <button
                 type="button"
@@ -227,7 +227,11 @@ export function BookingModal({
                 >
                   {FLEET_VEHICLES.map((v) => (
                     <option key={v.id} value={v.id}>
-                      {v.name} ({formatEur(v.dailyRateEur)}/day)
+                      {v.name} (
+                      {v.dailyRateEur === null
+                        ? 'On Request'
+                        : `From ${formatEur(v.dailyRateEur)}/day`}
+                      )
                     </option>
                   ))}
                 </select>
@@ -454,14 +458,17 @@ export function BookingModal({
               <div className="pt-2 border-t border-[#D4AF37]/20 flex items-center justify-between text-sm font-semibold text-[#F7F2E7]">
                 <span>Estimated Rental Total</span>
                 <span data-testid="live-quote-total" className="font-mono-tabular text-[#E8C678]">
-                  {formatEur(liveQuote.totalEur)}
+                  {liveQuote.isQuoteOnRequest
+                    ? 'Quote Upon Request'
+                    : formatEur(liveQuote.totalEur)}
                 </span>
               </div>
               <div className="flex items-center gap-1.5 text-[11px] text-[#A89A84] pt-0.5">
                 <ShieldCheck className="w-3.5 h-3.5 text-[#E6C16E]" />
                 <span>
-                  Refundable security deposit: {formatEur(liveQuote.depositEur)} ·
-                  Comprehensive Monaco &amp; EU insurance included
+                  30%–50% prepayment secures allocation · Card pre-auth deposit (
+                  {formatEur(liveQuote.depositEur)}) · Comprehensive insurance
+                  included
                 </span>
               </div>
             </div>

@@ -50,7 +50,7 @@ export function SearchOverlay({
             autoFocus
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Search SF90, Aventador SVJ, Rolls-Royce, V12..."
+            placeholder="Search Bugatti Chiron, SF90, Revuelto, Rolls-Royce, G63..."
             className="flex-1 bg-transparent text-sm text-[#F7F2E7] placeholder:text-[#8A7B65] focus:outline-none"
           />
           <button
@@ -97,7 +97,11 @@ export function SearchOverlay({
                     </div>
                     <div className="font-mono-tabular text-[11px] text-[#C7B9A5]">
                       {car.horsepower} {car.powerUnit} · {car.powertrainShort} ·{' '}
-                      <span className="text-[#E5C158]">{formatEur(car.dailyRateEur)}/day</span>
+                      <span className="text-[#E5C158]">
+                        {car.dailyRateEur === null
+                          ? 'Price on Request'
+                          : `From ${formatEur(car.dailyRateEur)}/day`}
+                      </span>
                     </div>
                   </div>
                 </button>

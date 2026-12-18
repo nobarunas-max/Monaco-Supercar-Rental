@@ -21,7 +21,7 @@ export interface BookingDraft {
 
 export interface QuoteBreakdown {
   days: number;
-  dailyRateEur: number;
+  dailyRateEur: number | null;
   baseTotalEur: number;
   discountPercent: number;
   discountEur: number;
@@ -29,6 +29,7 @@ export interface QuoteBreakdown {
   chauffeurFeeEur: number;
   totalEur: number;
   depositEur: number;
+  isQuoteOnRequest: boolean;
 }
 
 export interface ConfirmedReservation extends BookingDraft {
@@ -42,21 +43,39 @@ export interface ConfirmedReservation extends BookingDraft {
 
 export type ValidationErrors = Partial<Record<keyof BookingDraft, string>>;
 
+function normalizeCategorySlug(cat: string): string {
+  return cat.toLowerCase().trim().replace(/\s+/g, '-');
+}
+
 export function filterFleetVehicles(
   vehicles: SupercarVehicle[],
   category: FleetCategory,
   query: string,
+  brand: string = 'all',
 ): SupercarVehicle[] {
   const normalized = query.trim().toLowerCase();
+  const normalizedBrand = brand.trim().toLowerCase();
+
   return vehicles.filter((car) => {
-    const matchesCategory = category === 'all' || car.category === category;
+    const matchesCategory =
+      category === 'all' ||
+      car.category === category ||
+      car.categories.some((c) => normalizeCategorySlug(c) === category);
     if (!matchesCategory) return false;
+
+    const matchesBrand =
+      normalizedBrand === 'all' ||
+      car.brand.toLowerCase() === normalizedBrand;
+    if (!matchesBrand) return false;
+
     if (!normalized) return true;
     return (
       car.name.toLowerCase().includes(normalized) ||
       car.brand.toLowerCase().includes(normalized) ||
       car.trim.toLowerCase().includes(normalized) ||
-      car.engine.toLowerCase().includes(normalized)
+      car.engine.toLowerCase().includes(normalized) ||
+      car.shortDescription.toLowerCase().includes(normalized) ||
+      car.categories.some((c) => c.toLowerCase().includes(normalized))
     );
   });
 }
@@ -85,8 +104,10 @@ export function calculateBookingQuote(
   chauffeurService: boolean,
 ): QuoteBreakdown {
   const billableDays = Math.max(1, days);
-  const baseTotalEur = vehicle.dailyRateEur * billableDays;
-  const discountPercent = getMultiDayDiscountPercent(billableDays);
+  const isQuoteOnRequest = vehicle.dailyRateEur === null;
+  const effectiveRate = vehicle.dailyRateEur ?? 0;
+  const baseTotalEur = effectiveRate * billableDays;
+  const discountPercent = isQuoteOnRequest ? 0 : getMultiDayDiscountPercent(billableDays);
   const discountEur = Math.round((baseTotalEur * discountPercent) / 100);
   const deliveryFeeEur = zone.feeEur;
   const chauffeurFeeEur = chauffeurService ? billableDays * 450 : 0;
@@ -102,6 +123,7 @@ export function calculateBookingQuote(
     chauffeurFeeEur,
     totalEur,
     depositEur: vehicle.depositEur,
+    isQuoteOnRequest,
   };
 }
 
@@ -139,7 +161,8 @@ export function validateBookingDraft(draft: BookingDraft): ValidationErrors {
   return errors;
 }
 
-export function formatEur(amount: number): string {
+export function formatEur(amount: number | null): string {
+  if (amount === null) return 'On Request';
   return new Intl.NumberFormat('en-US', {
     style: 'currency',
     currency: 'EUR',
@@ -148,16 +171,19 @@ export function formatEur(amount: number): string {
 }
 
 export function buildWhatsAppDispatchUrl(reservation: ConfirmedReservation): string {
+  const priceText = reservation.quote.isQuoteOnRequest
+    ? 'Quote Upon Request'
+    : `From ${formatEur(reservation.quote.totalEur)}`;
   const lines = [
-    `Hello MSR Monaco Supercar Rental,`,
-    `Reservation Ref: ${reservation.referenceCode}`,
+    `Hello DeGa Auto Monaco,`,
+    `Inquiry Ref: ${reservation.referenceCode}`,
     `Vehicle: ${reservation.vehicleName} (${reservation.paintName})`,
     `Dates: ${reservation.pickupDate} to ${reservation.returnDate} (${reservation.quote.days} day${reservation.quote.days > 1 ? 's' : ''})`,
-    `Delivery: ${reservation.deliveryZoneName}`,
-    `Estimated Total: ${formatEur(reservation.quote.totalEur)}`,
+    `Location: ${reservation.deliveryZoneName}`,
+    `Estimate: ${priceText}`,
     `Driver: ${reservation.fullName} (${reservation.phone})`,
   ];
-  return `https://wa.me/33622936365?text=${encodeURIComponent(lines.join('\n'))}`;
+  return `https://wa.me/33665987484?text=${encodeURIComponent(lines.join('\n'))}`;
 }
 
 export function createReservationRecord(draft: BookingDraft): ConfirmedReservation {
@@ -171,8 +197,8 @@ export function createReservationRecord(draft: BookingDraft): ConfirmedReservati
 
   return {
     ...draft,
-    id: `msr-${Date.now()}-${randomDigits}`,
-    referenceCode: `MSR-MC-${randomDigits}`,
+    id: `dega-${Date.now()}-${randomDigits}`,
+    referenceCode: `DEGA-MC-${randomDigits}`,
     createdAtIso: new Date().toISOString(),
     vehicleName: vehicle.name,
     deliveryZoneName: zone.name,

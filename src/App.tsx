@@ -13,6 +13,7 @@ import {
 import {
   BUSINESS_INFO,
   FLEET_VEHICLES,
+  HERO_CAROUSEL_PRIMARY_IDS,
   PAINT_FINISHES,
   type SupercarVehicle,
 } from './data/fleet';
@@ -28,6 +29,7 @@ import { RivieraMapSection } from './components/RivieraMapSection';
 import { BookingModal } from './components/BookingModal';
 import { ClientPortalModal } from './components/ClientPortalModal';
 import { SearchOverlay } from './components/SearchOverlay';
+import { VehicleDetailModal } from './components/VehicleDetailModal';
 
 const STORAGE_KEY = 'msr_monaco_reservations_v1';
 
@@ -41,17 +43,24 @@ const NAV_LINKS = [
 ];
 
 export default function App() {
-  const [heroVehicle, setHeroVehicle] = useState<SupercarVehicle>(
-    FLEET_VEHICLES[0],
+  const defaultHeroVehicle =
+    FLEET_VEHICLES.find((v) => v.id === HERO_CAROUSEL_PRIMARY_IDS[0]) ??
+    FLEET_VEHICLES[0];
+
+  const [heroVehicle, setHeroVehicle] =
+    useState<SupercarVehicle>(defaultHeroVehicle);
+  const [selectedPaintId, setSelectedPaintId] = useState<string>(
+    defaultHeroVehicle.defaultPaintId,
   );
-  const [selectedPaintId, setSelectedPaintId] = useState<string>('rosso-corsa');
   const [selectedZoneId, setSelectedZoneId] = useState<string>('monaco-casino');
 
   const [bookingOpen, setBookingOpen] = useState(false);
   const [portalOpen, setPortalOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
+  const [inspectedVehicle, setInspectedVehicle] =
+    useState<SupercarVehicle | null>(null);
   const [bookingVehicleId, setBookingVehicleId] = useState<string>(
-    FLEET_VEHICLES[0].id,
+    defaultHeroVehicle.id,
   );
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
@@ -221,6 +230,7 @@ export default function App() {
         {/* 2. Curated Fleet Showcase */}
         <FleetGallery
           onPreviewInHero={handlePreviewInHero}
+          onInspectVehicle={setInspectedVehicle}
           onReserveVehicle={handleReserveVehicle}
         />
 
@@ -267,13 +277,13 @@ export default function App() {
                   <span>WhatsApp {BUSINESS_INFO.whatsappDisplay}</span>
                 </a>
                 <a
-                  href={BUSINESS_INFO.googleMapsShareUrl}
+                  href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(BUSINESS_INFO.monacoAddress)}`}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-black/50 backdrop-blur-md border border-[#D4AF37]/30 hover:border-[#E5C158]/60 text-[#F7F2E7] text-sm font-medium transition-colors"
                 >
                   <MapPin className="w-4 h-4 text-[#E5C158]" />
-                  <span>Google Maps</span>
+                  <span>Monaco Office Map</span>
                   <ExternalLink className="w-3.5 h-3.5 text-[#E5C158]" />
                 </a>
               </div>
@@ -370,20 +380,20 @@ export default function App() {
           </div>
           <div className="flex flex-wrap items-center gap-5">
             <a
-              href={BUSINESS_INFO.googleMapsShareUrl}
+              href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(BUSINESS_INFO.monacoAddress)}`}
               target="_blank"
               rel="noopener noreferrer"
               className="hover:text-[#F5DC93] transition-colors"
             >
-              Google Maps Listing
+              Monaco Office Map
             </a>
             <a
-              href={BUSINESS_INFO.instagramUrl}
+              href={BUSINESS_INFO.websiteUrl}
               target="_blank"
               rel="noopener noreferrer"
               className="hover:text-[#F5DC93] transition-colors"
             >
-              {BUSINESS_INFO.instagramHandle}
+              degaauto.com
             </a>
             <a
               href={`mailto:${BUSINESS_INFO.email}`}
@@ -415,6 +425,13 @@ export default function App() {
         isOpen={searchOpen}
         onClose={() => setSearchOpen(false)}
         onSelectVehicle={handleSelectHeroVehicle}
+        onReserveVehicle={handleReserveVehicle}
+      />
+
+      <VehicleDetailModal
+        vehicle={inspectedVehicle}
+        onClose={() => setInspectedVehicle(null)}
+        onPreviewInHero={handlePreviewInHero}
         onReserveVehicle={handleReserveVehicle}
       />
     </div>
