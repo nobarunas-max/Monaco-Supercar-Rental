@@ -114,21 +114,21 @@ export default function App() {
   return (
     <div className="min-h-screen bg-[#0B0907] text-[#F7F2E7]">
       {/* Floating Obsidian-Gold Glass Navigation Bar */}
-      <header className="fixed top-3.5 inset-x-0 z-40 px-3 sm:px-6 pointer-events-none">
-        <div className="pointer-events-auto max-w-[1360px] mx-auto h-[56px] sm:h-[60px] rounded-xl bg-[#18130E]/68 backdrop-blur-md border border-[#E5C158]/25 px-3.5 sm:px-6 flex items-center justify-between gap-2 sm:gap-4 shadow-[0_14px_40px_rgba(0,0,0,0.55)]">
+      <header className="fixed top-2 sm:top-3.5 inset-x-0 z-40 px-2.5 sm:px-6 pointer-events-none">
+        <div className="pointer-events-auto max-w-[1360px] mx-auto h-[44px] sm:h-[60px] rounded-xl bg-[#18130E]/68 backdrop-blur-md border border-[#E5C158]/25 px-2.5 sm:px-6 flex items-center justify-between gap-2 sm:gap-4 shadow-[0_14px_40px_rgba(0,0,0,0.55)]">
           {/* Left: Shield Emblem + MONACO EXOTICS Stacked Wordmark */}
           <a
             href="#home"
-            className="flex items-center gap-2 sm:gap-2.5 whitespace-nowrap shrink-0 group min-w-0"
+            className="flex items-center gap-1.5 sm:gap-2.5 whitespace-nowrap shrink-0 group min-w-0"
           >
-            <span className="w-7 h-7 sm:w-8 sm:h-8 rounded-lg bg-[#231B11]/85 border border-[#E5C158]/55 flex items-center justify-center shadow-inner shrink-0">
-              <Shield className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#E5C158]" />
+            <span className="w-6 h-6 sm:w-8 sm:h-8 rounded-md sm:rounded-lg bg-[#231B11]/85 border border-[#E5C158]/55 flex items-center justify-center shadow-inner shrink-0">
+              <Shield className="w-3 h-3 sm:w-4 sm:h-4 text-[#E5C158]" />
             </span>
             <span className="leading-none">
-              <span className="font-display block text-sm sm:text-[17px] font-semibold tracking-[0.14em] uppercase bg-gradient-to-r from-[#F5DC93] via-[#E5C158] to-[#D4AF37] bg-clip-text text-transparent">
+              <span className="font-display block text-xs sm:text-[17px] font-semibold tracking-[0.12em] sm:tracking-[0.14em] uppercase bg-gradient-to-r from-[#F5DC93] via-[#E5C158] to-[#D4AF37] bg-clip-text text-transparent">
                 Monaco
               </span>
-              <span className="block text-[8.5px] sm:text-[9.5px] tracking-[0.3em] uppercase text-[#F7F2E7] font-medium mt-0.5">
+              <span className="block text-[7.5px] sm:text-[9.5px] tracking-[0.26em] sm:tracking-[0.3em] uppercase text-[#F7F2E7] font-medium mt-0.5">
                 Exotics
               </span>
             </span>
@@ -151,11 +151,11 @@ export default function App() {
           </nav>
 
           {/* Right Action Controls: BOOK NOW + User Profile + Live Search */}
-          <div className="flex items-center gap-2 sm:gap-2.5 shrink-0">
+          <div className="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
             <button
               type="button"
               onClick={() => setBookingOpen(true)}
-              className="px-3.5 sm:px-4 py-1.5 sm:py-2 rounded-lg bg-gradient-to-b from-[#F5DC93] via-[#DFB753] to-[#B78B28] hover:brightness-110 text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-[#140F09] border border-[#FCE6A6]/65 shadow-[0_6px_18px_rgba(212,175,55,0.28)] transition-all whitespace-nowrap shrink-0 cursor-pointer"
+              className="px-2.5 sm:px-4 py-1 sm:py-2 rounded-md sm:rounded-lg bg-gradient-to-b from-[#F5DC93] via-[#DFB753] to-[#B78B28] hover:brightness-110 text-[9px] sm:text-[11px] font-bold uppercase tracking-wider text-[#140F09] border border-[#FCE6A6]/65 shadow-[0_6px_18px_rgba(212,175,55,0.28)] transition-all whitespace-nowrap shrink-0 cursor-pointer"
             >
               Book Now
             </button>
@@ -164,18 +164,18 @@ export default function App() {
               type="button"
               onClick={() => setPortalOpen(true)}
               aria-label="Open VIP Client Portal"
-              className="p-1.5 text-[#EAE2D3] hover:text-[#E5C158] transition-colors cursor-pointer shrink-0"
+              className="p-1 sm:p-1.5 text-[#EAE2D3] hover:text-[#E5C158] transition-colors cursor-pointer shrink-0"
             >
-              <User className="w-[18px] h-[18px] stroke-[1.6]" />
+              <User className="w-4 h-4 sm:w-[18px] sm:h-[18px] stroke-[1.6]" />
             </button>
 
             <button
               type="button"
               onClick={() => setSearchOpen(true)}
               aria-label="Search vehicle fleet"
-              className="p-1.5 text-[#EAE2D3] hover:text-[#E5C158] transition-colors cursor-pointer shrink-0"
+              className="p-1 sm:p-1.5 text-[#EAE2D3] hover:text-[#E5C158] transition-colors cursor-pointer shrink-0"
             >
-              <Search className="w-[18px] h-[18px] stroke-[1.6]" />
+              <Search className="w-4 h-4 sm:w-[18px] sm:h-[18px] stroke-[1.6]" />
             </button>
 
             <button
@@ -183,9 +183,9 @@ export default function App() {
               aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
               aria-expanded={mobileMenuOpen}
               onClick={() => setMobileMenuOpen((m) => !m)}
-              className="lg:hidden p-1.5 rounded-lg bg-black/40 border border-amber-500/30 text-[#E5C158] cursor-pointer shrink-0"
+              className="lg:hidden p-1 sm:p-1.5 rounded-md sm:rounded-lg bg-black/40 border border-amber-500/30 text-[#E5C158] cursor-pointer shrink-0"
             >
-              {mobileMenuOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
+              {mobileMenuOpen ? <X className="w-3.5 h-3.5 sm:w-4 sm:h-4" /> : <Menu className="w-3.5 h-3.5 sm:w-4 sm:h-4" />}
             </button>
           </div>
         </div>
